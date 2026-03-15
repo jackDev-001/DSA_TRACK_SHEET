@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Ammunation — DSA Elite</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#13131f;--bg4:#1a1a2e;
+  --border:#ffffff10;--border2:#ffffff20;
+  --text:#e8e8f0;--text2:#8888aa;--text3:#444466;
+  --green:#00ff88;--green2:#00cc6a;--green3:#003322;
+  --amber:#ffb800;--amber2:#cc9200;--amber3:#332800;
+  --red:#ff4466;--red2:#cc2244;--red3:#330011;
+  --blue:#4488ff;--blue2:#2266dd;--blue3:#001133;
+  --purple:#aa66ff;--cyan:#00ddff;--gold:#ffd700;
+}
+html{background:var(--bg);}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;min-height:100vh;padding:20px;max-width:1100px;margin:0 auto;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px);pointer-events:none;z-index:0;}
+ 
+/* HEADER */
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;line-height:1;}
+.logo span{color:var(--green);}
+.logo-sub{font-family:'Rajdhani',sans-serif;font-size:11px;color:var(--text2);letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+.tag{font-size:10px;color:var(--text2);letter-spacing:2px;border:1px solid var(--border2);padding:4px 10px;border-radius:2px;font-family:'JetBrains Mono',monospace;}
+ 
+/* XP SECTION */
+.xp-section{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:14px;}
+.xp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.rank-badge{display:flex;align-items:center;gap:10px;}
+.rank-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#000;}
+.rank-name{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:18px;}
+.rank-sub{font-size:11px;color:var(--text2);margin-top:2px;font-family:'Rajdhani',sans-serif;}
+.xp-nums{text-align:right;}
+.xp-val{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--green);}
+.xp-label{font-size:10px;color:var(--text2);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.xp-bar-wrap{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--cyan));border-radius:3px;transition:width 0.8s cubic-bezier(.4,0,.2,1);}
+ 
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;}
+.stat-lbl{font-size:10px;color:var(--text2);margin-top:3px;letter-spacing:2px;font-family:'JetBrains Mono',monospace;}
+ 
+/* STREAK ROW */
+.streak-row{display:flex;gap:8px;margin-bottom:14px;}
+.mini-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px 16px;display:flex;align-items:center;gap:10px;}
+.mini-card.sm{min-width:120px;}
+.mini-card.hm{flex:1;}
+.s-big{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
+.s-lbl{font-size:10px;color:var(--text2);font-family:'JetBrains Mono',monospace;letter-spacing:1px;}
+.hm-label{font-size:10px;color:var(--text2);margin-bottom:8px;letter-spacing:1px;}
+.hm-grid{display:flex;gap:3px;flex-wrap:wrap;}
+.hm-cell{width:13px;height:13px;border-radius:2px;cursor:default;}
+.hm0{background:#1a1a2e;}.hm1{background:#003322;}.hm2{background:#006644;}.hm3{background:#00cc88;}.hm4{background:var(--green);}
+ 
+/* CONTROLS */
+.controls{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.pill{font-size:12px;padding:6px 14px;border-radius:3px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1.5px;transition:all 0.15s;}
+.pill:hover{border-color:var(--green);color:var(--green);}
+.pill.a-all{background:var(--green);color:#000;border-color:var(--green);}
+.pill.a-easy{background:var(--green);color:#000;border-color:var(--green);}
+.pill.a-med{background:var(--amber);color:#000;border-color:var(--amber);}
+.pill.a-hard{background:var(--red);color:#fff;border-color:var(--red);}
+.pill.a-done{background:var(--blue);color:#fff;border-color:var(--blue);}
+.pill.a-todo{background:var(--purple);color:#fff;border-color:var(--purple);}
+.search-box{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 12px;outline:none;transition:border-color 0.2s;}
+.search-box:focus{border-color:var(--green);}
+.search-box::placeholder{color:var(--text3);}
+ 
+/* TOPIC */
+.topic-wrap{margin-bottom:6px;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color 0.2s;}
+.topic-head{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:var(--bg2);user-select:none;}
+.topic-head:hover{background:var(--bg3);}
+.t-arrow{font-size:9px;color:var(--text2);transition:transform 0.2s;width:10px;flex-shrink:0;}
+.t-open .t-arrow{transform:rotate(90deg);}
+.t-icon{width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.t-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;flex:1;}
+.t-meta{display:flex;align-items:center;gap:12px;}
+.t-done{font-size:10px;color:var(--text2);}
+.t-pct{font-size:12px;font-weight:700;min-width:36px;text-align:right;}
+.prog-mini{height:2px;background:var(--bg4);border-radius:1px;width:60px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:1px;transition:width 0.5s;}
+ 
+/* RING */
+.t-ring{position:relative;width:30px;height:30px;flex-shrink:0;}
+.t-ring svg{transform:rotate(-90deg);}
+ 
+/* TABLE */
+.prob-table{width:100%;border-collapse:collapse;}
+.prob-table thead tr{background:var(--bg3);}
+.prob-table th{font-size:10px;color:var(--text2);padding:8px 16px;text-align:left;border-bottom:1px solid var(--border);letter-spacing:1px;}
+.prob-table td{padding:9px 16px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.prob-table tr:last-child td{border-bottom:none;}
+.prob-table tbody tr:hover td{background:var(--bg3);}
+.prob-table tbody tr.solved{opacity:0.45;}
+.prob-table tbody tr.solved .prob-name{text-decoration:line-through;color:var(--text2);}
+ 
+.prob-name{font-size:14px;color:var(--text);font-family:'Rajdhani',sans-serif;font-weight:500;}
+.diff-pill{font-size:10px;padding:2px 9px;border-radius:2px;font-weight:700;letter-spacing:1px;white-space:nowrap;font-family:'JetBrains Mono',monospace;}
+.d-easy{background:var(--green3);color:var(--green);border:1px solid var(--green2);}
+.d-medium{background:var(--amber3);color:var(--amber);border:1px solid var(--amber2);}
+.d-hard{background:var(--red3);color:var(--red);border:1px solid var(--red2);}
+.xp-chip{font-size:10px;color:var(--purple);font-weight:700;}
+.lc-link{font-size:11px;color:var(--blue);text-decoration:none;border:1px solid #001133;padding:2px 8px;border-radius:2px;transition:all 0.15s;white-space:nowrap;}
+.lc-link:hover{background:var(--blue3);border-color:var(--blue);}
+.no-lc{color:var(--text3);font-size:11px;}
+.chk{width:18px;height:18px;border-radius:3px;border:1.5px solid var(--border2);background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;font-size:11px;color:transparent;font-weight:700;}
+.chk:hover{border-color:var(--green);}
+.chk.done{background:var(--green);border-color:var(--green);color:#000;}
+.note-inp{background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:11px;width:130px;padding:2px 4px;outline:none;transition:border-color 0.2s;}
+.note-inp:focus{border-color:var(--green);color:var(--text);}
+ 
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--amber);border-radius:6px;padding:12px 18px;font-size:12px;color:var(--amber);z-index:9999;transition:opacity 0.4s;pointer-events:none;}
+.toast.hide{opacity:0;}
+ 
+/* COLORS */
+.s-green{color:var(--green);}.s-amber{color:var(--amber);}.s-red{color:var(--red);}.s-blue{color:var(--blue);}.s-purple{color:var(--purple);}
+ 
+@media(max-width:700px){
+  .stats-grid{grid-template-columns:repeat(3,1fr);}
+  .streak-row{flex-wrap:wrap;}
+  .prob-table .note-col,.prob-table .note-th{display:none;}
+}
+</style>
+</head>
+<body>
+ 
+<div class="header-top">
+  <div>
+    <div class="logo">JACK <span>AMMUNATION</span></div>
+    <div class="logo-sub">with discipline builder &nbsp;·&nbsp; striver dsa sheet</div>
+  </div>
+  <div class="tag">⚡ 0.1% TRACKER</div>
+</div>
+ 
+<!-- XP -->
+<div class="xp-section">
+  <div class="xp-top">
+    <div class="rank-badge">
+      <div class="rank-icon" id="rIcon">N</div>
+      <div>
+        <div class="rank-name" id="rName">NEWBIE</div>
+        <div class="rank-sub" id="rSub">Keep grinding — greatness awaits</div>
+      </div>
+    </div>
+    <div class="xp-nums">
+      <div class="xp-val" id="xpVal">0 XP</div>
+      <div class="xp-label" id="xpNext">Next rank: 200 XP</div>
+    </div>
+  </div>
+  <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpFill" style="width:0%"></div></div>
+</div>
+ 
+<!-- STATS -->
+<div class="stats-grid" id="statsGrid"></div>
+ 
+<!-- STREAK + HEATMAP -->
+<div class="streak-row">
+  <div class="mini-card sm">
+    <div style="font-size:22px">🔥</div>
+    <div><div class="s-big s-amber" id="streakNum">0</div><div class="s-lbl">day streak</div></div>
+  </div>
+  <div class="mini-card sm">
+    <div style="font-size:22px">✅</div>
+    <div><div class="s-big s-green" id="todayNum">0</div><div class="s-lbl">today</div></div>
+  </div>
+  <div class="mini-card hm" style="flex-direction:column;align-items:flex-start;">
+    <div class="hm-label">ACTIVITY — LAST 30 DAYS</div>
+    <div class="hm-grid" id="heatmap"></div>
+  </div>
+</div>
+ 
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="pill a-all" id="pill-all"   onclick="setF('all',this,'a-all')">ALL</button>
+  <button class="pill"       id="pill-easy"  onclick="setF('easy',this,'a-easy')">EASY</button>
+  <button class="pill"       id="pill-medium"onclick="setF('medium',this,'a-med')">MEDIUM</button>
+  <button class="pill"       id="pill-hard"  onclick="setF('hard',this,'a-hard')">HARD</button>
+  <button class="pill"       id="pill-done"  onclick="setF('done',this,'a-done')">✓ DONE</button>
+  <button class="pill"       id="pill-todo"  onclick="setF('todo',this,'a-todo')">○ TODO</button>
+  <input class="search-box" placeholder="// search problems..." oninput="setSearch(this.value)">
+</div>
+ 
+<!-- SHEET -->
+<div id="sheet"></div>
+ 
+<!-- TOAST -->
+<div class="toast hide" id="toast"></div>
+ 
+<script>
+const RANKS=[
+  {n:'NEWBIE',i:'N',s:'Keep grinding — greatness awaits',min:0,c:'#8888aa'},
+  {n:'APPRENTICE',i:'A',s:"You're building the foundation",min:200,c:'#4488ff'},
+  {n:'SOLVER',i:'S',s:'Problems fear you now',min:500,c:'#00cc88'},
+  {n:'WARRIOR',i:'W',s:'Battle-tested, algorithm-ready',min:900,c:'#ffb800'},
+  {n:'ELITE',i:'E',s:'Top 5% — interviews bow to you',min:1400,c:'#ff6644'},
+  {n:'LEGEND',i:'★',s:'0.1% — you ARE the algorithm',min:2000,c:'#ffd700'},
+];
+const XP={easy:10,medium:25,hard:50};
+ 
+const DATA=[
+  {t:"Arrays",c:"#00ff88",e:"▦",p:[
+    {n:"Set Matrix Zeroes",d:"medium",l:"https://leetcode.com/problems/set-matrix-zeroes/"},
+    {n:"Pascal's Triangle",d:"easy",l:"https://leetcode.com/problems/pascals-triangle/"},
+    {n:"Next Permutation",d:"medium",l:"https://leetcode.com/problems/next-permutation/"},
+    {n:"Maximum Subarray (Kadane's)",d:"medium",l:"https://leetcode.com/problems/maximum-subarray/"},
+    {n:"Sort Colors (Dutch National Flag)",d:"medium",l:"https://leetcode.com/problems/sort-colors/"},
+    {n:"Best Time to Buy and Sell Stock",d:"easy",l:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"},
+    {n:"Rotate Image 90°",d:"medium",l:"https://leetcode.com/problems/rotate-image/"},
+    {n:"Merge Overlapping Intervals",d:"medium",l:"https://leetcode.com/problems/merge-intervals/"},
+    {n:"Merge Two Sorted Arrays",d:"hard",l:"https://leetcode.com/problems/merge-sorted-array/"},
+    {n:"Find Duplicate in Array",d:"medium",l:"https://leetcode.com/problems/find-the-duplicate-number/"},
+    {n:"Count Inversions",d:"hard",l:"https://leetcode.com/problems/count-of-smaller-numbers-after-self/"},
+    {n:"Search in 2D Matrix",d:"medium",l:"https://leetcode.com/problems/search-a-2d-matrix/"},
+    {n:"Pow(x, n)",d:"medium",l:"https://leetcode.com/problems/powx-n/"},
+    {n:"Majority Element (> n/2)",d:"easy",l:"https://leetcode.com/problems/majority-element/"},
+    {n:"Majority Element (> n/3)",d:"medium",l:"https://leetcode.com/problems/majority-element-ii/"},
+    {n:"Grid Unique Paths",d:"medium",l:"https://leetcode.com/problems/unique-paths/"},
+    {n:"Reverse Pairs",d:"hard",l:"https://leetcode.com/problems/reverse-pairs/"},
+    {n:"Two Sum",d:"easy",l:"https://leetcode.com/problems/two-sum/"},
+    {n:"4Sum",d:"medium",l:"https://leetcode.com/problems/4sum/"},
+    {n:"Longest Consecutive Sequence",d:"medium",l:"https://leetcode.com/problems/longest-consecutive-sequence/"},
+    {n:"Subarray Sum Equals K",d:"medium",l:"https://leetcode.com/problems/subarray-sum-equals-k/"},
+    {n:"Count Subarrays with XOR = K",d:"medium",l:""},
+    {n:"Longest Subarray with Sum K",d:"medium",l:""},
+  ]},
+  {t:"Binary Search",c:"#4488ff",e:"◈",p:[
+    {n:"Binary Search",d:"easy",l:"https://leetcode.com/problems/binary-search/"},
+    {n:"Search Insert Position",d:"easy",l:"https://leetcode.com/problems/search-insert-position/"},
+    {n:"First and Last Occurrence",d:"medium",l:"https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"},
+    {n:"Search in Rotated Sorted Array",d:"medium",l:"https://leetcode.com/problems/search-in-rotated-sorted-array/"},
+    {n:"Find Minimum in Rotated Array",d:"medium",l:"https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"},
+    {n:"Single Element in Sorted Array",d:"medium",l:"https://leetcode.com/problems/single-element-in-a-sorted-array/"},
+    {n:"Find Peak Element",d:"medium",l:"https://leetcode.com/problems/find-peak-element/"},
+    {n:"Sqrt(x)",d:"easy",l:"https://leetcode.com/problems/sqrtx/"},
+    {n:"Koko Eating Bananas",d:"medium",l:"https://leetcode.com/problems/koko-eating-bananas/"},
+    {n:"Min Days to Make Bouquets",d:"medium",l:"https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/"},
+    {n:"Capacity to Ship in D Days",d:"medium",l:"https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"},
+    {n:"Kth Missing Positive Number",d:"easy",l:"https://leetcode.com/problems/kth-missing-positive-number/"},
+    {n:"Aggressive Cows",d:"hard",l:""},
+    {n:"Book Allocation Problem",d:"hard",l:""},
+    {n:"Split Array Largest Sum",d:"hard",l:"https://leetcode.com/problems/split-array-largest-sum/"},
+    {n:"Median of Two Sorted Arrays",d:"hard",l:"https://leetcode.com/problems/median-of-two-sorted-arrays/"},
+    {n:"Peak in 2D Matrix",d:"medium",l:"https://leetcode.com/problems/find-a-peak-element-ii/"},
+  ]},
+  {t:"Linked List",c:"#aa66ff",e:"⬡",p:[
+    {n:"Reverse Linked List",d:"easy",l:"https://leetcode.com/problems/reverse-linked-list/"},
+    {n:"Find Middle of Linked List",d:"easy",l:"https://leetcode.com/problems/middle-of-the-linked-list/"},
+    {n:"Detect Loop (Floyd's Cycle)",d:"easy",l:"https://leetcode.com/problems/linked-list-cycle/"},
+    {n:"Find Start of Loop",d:"medium",l:"https://leetcode.com/problems/linked-list-cycle-ii/"},
+    {n:"Palindrome Linked List",d:"easy",l:"https://leetcode.com/problems/palindrome-linked-list/"},
+    {n:"Odd-Even Linked List",d:"medium",l:"https://leetcode.com/problems/odd-even-linked-list/"},
+    {n:"Remove Nth Node from End",d:"medium",l:"https://leetcode.com/problems/remove-nth-node-from-end-of-list/"},
+    {n:"Delete Middle Node",d:"medium",l:"https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/"},
+    {n:"Sort Linked List (Merge Sort)",d:"medium",l:"https://leetcode.com/problems/sort-list/"},
+    {n:"Intersection of Two LL",d:"easy",l:"https://leetcode.com/problems/intersection-of-two-linked-lists/"},
+    {n:"Add Two Numbers",d:"medium",l:"https://leetcode.com/problems/add-two-numbers/"},
+    {n:"Reverse Nodes in k-Group",d:"hard",l:"https://leetcode.com/problems/reverse-nodes-in-k-group/"},
+    {n:"Rotate List",d:"medium",l:"https://leetcode.com/problems/rotate-list/"},
+    {n:"Flatten Linked List",d:"medium",l:""},
+    {n:"Copy List with Random Pointer",d:"medium",l:"https://leetcode.com/problems/copy-list-with-random-pointer/"},
+  ]},
+  {t:"Stacks & Queues",c:"#ff6644",e:"⬛",p:[
+    {n:"Implement Stack using Queue",d:"easy",l:"https://leetcode.com/problems/implement-stack-using-queues/"},
+    {n:"Implement Queue using Stack",d:"easy",l:"https://leetcode.com/problems/implement-queue-using-stacks/"},
+    {n:"Valid Parentheses",d:"easy",l:"https://leetcode.com/problems/valid-parentheses/"},
+    {n:"Next Greater Element",d:"medium",l:"https://leetcode.com/problems/next-greater-element-i/"},
+    {n:"Stock Span Problem",d:"medium",l:"https://leetcode.com/problems/online-stock-span/"},
+    {n:"Largest Rectangle in Histogram",d:"hard",l:"https://leetcode.com/problems/largest-rectangle-in-histogram/"},
+    {n:"Sliding Window Maximum",d:"hard",l:"https://leetcode.com/problems/sliding-window-maximum/"},
+    {n:"Min Stack",d:"medium",l:"https://leetcode.com/problems/min-stack/"},
+    {n:"Trapping Rainwater",d:"hard",l:"https://leetcode.com/problems/trapping-rain-water/"},
+    {n:"Sum of Subarray Minimums",d:"medium",l:"https://leetcode.com/problems/sum-of-subarray-minimums/"},
+    {n:"Asteroid Collision",d:"medium",l:"https://leetcode.com/problems/asteroid-collision/"},
+    {n:"LRU Cache",d:"medium",l:"https://leetcode.com/problems/lru-cache/"},
+    {n:"LFU Cache",d:"hard",l:"https://leetcode.com/problems/lfu-cache/"},
+  ]},
+  {t:"Recursion & Backtracking",c:"#ff4488",e:"↺",p:[
+    {n:"Subset Sums",d:"medium",l:""},
+    {n:"Subsets II (with duplicates)",d:"medium",l:"https://leetcode.com/problems/subsets-ii/"},
+    {n:"Combination Sum I",d:"medium",l:"https://leetcode.com/problems/combination-sum/"},
+    {n:"Combination Sum II",d:"medium",l:"https://leetcode.com/problems/combination-sum-ii/"},
+    {n:"Palindrome Partitioning",d:"medium",l:"https://leetcode.com/problems/palindrome-partitioning/"},
+    {n:"Permutation Sequence",d:"hard",l:"https://leetcode.com/problems/permutation-sequence/"},
+    {n:"Permutations",d:"medium",l:"https://leetcode.com/problems/permutations/"},
+    {n:"N-Queens",d:"hard",l:"https://leetcode.com/problems/n-queens/"},
+    {n:"Sudoku Solver",d:"hard",l:"https://leetcode.com/problems/sudoku-solver/"},
+    {n:"M Coloring Problem",d:"medium",l:""},
+    {n:"Rat in a Maze",d:"medium",l:""},
+    {n:"Word Search",d:"medium",l:"https://leetcode.com/problems/word-search/"},
+  ]},
+  {t:"Heap / Priority Queue",c:"#ffb800",e:"◆",p:[
+    {n:"Kth Largest Element",d:"medium",l:"https://leetcode.com/problems/kth-largest-element-in-an-array/"},
+    {n:"Find Median from Data Stream",d:"hard",l:"https://leetcode.com/problems/find-median-from-data-stream/"},
+    {n:"Merge K Sorted Lists",d:"hard",l:"https://leetcode.com/problems/merge-k-sorted-lists/"},
+    {n:"Task Scheduler",d:"medium",l:"https://leetcode.com/problems/task-scheduler/"},
+    {n:"Maximum Sum Combinations",d:"medium",l:""},
+  ]},
+  {t:"Greedy",c:"#00ddff",e:"→",p:[
+    {n:"N Meetings in One Room",d:"easy",l:""},
+    {n:"Minimum Platforms",d:"medium",l:""},
+    {n:"Job Sequencing Problem",d:"medium",l:""},
+    {n:"Fractional Knapsack",d:"medium",l:""},
+    {n:"Jump Game I",d:"medium",l:"https://leetcode.com/problems/jump-game/"},
+    {n:"Jump Game II",d:"medium",l:"https://leetcode.com/problems/jump-game-ii/"},
+    {n:"Candy",d:"hard",l:"https://leetcode.com/problems/candy/"},
+    {n:"Insert Interval",d:"medium",l:"https://leetcode.com/problems/insert-interval/"},
+    {n:"Assign Cookies",d:"easy",l:"https://leetcode.com/problems/assign-cookies/"},
+  ]},
+  {t:"Binary Trees",c:"#44ff88",e:"⬡",p:[
+    {n:"Inorder / Preorder / Postorder",d:"easy",l:"https://leetcode.com/problems/binary-tree-inorder-traversal/"},
+    {n:"Level Order Traversal",d:"medium",l:"https://leetcode.com/problems/binary-tree-level-order-traversal/"},
+    {n:"Height of Binary Tree",d:"easy",l:"https://leetcode.com/problems/maximum-depth-of-binary-tree/"},
+    {n:"Check Balanced Tree",d:"easy",l:"https://leetcode.com/problems/balanced-binary-tree/"},
+    {n:"Diameter of Binary Tree",d:"easy",l:"https://leetcode.com/problems/diameter-of-binary-tree/"},
+    {n:"Maximum Path Sum",d:"hard",l:"https://leetcode.com/problems/binary-tree-maximum-path-sum/"},
+    {n:"Same Tree",d:"easy",l:"https://leetcode.com/problems/same-tree/"},
+    {n:"Zigzag Level Order",d:"medium",l:"https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/"},
+    {n:"Vertical Order Traversal",d:"hard",l:"https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/"},
+    {n:"Top View / Bottom View",d:"medium",l:""},
+    {n:"Left and Right View",d:"easy",l:"https://leetcode.com/problems/binary-tree-right-side-view/"},
+    {n:"LCA of Binary Tree",d:"medium",l:"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"},
+    {n:"Construct from Inorder & Preorder",d:"medium",l:"https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"},
+    {n:"Serialize and Deserialize",d:"hard",l:"https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"},
+    {n:"Flatten Tree to Linked List",d:"medium",l:"https://leetcode.com/problems/flatten-binary-tree-to-linked-list/"},
+    {n:"Morris Traversal",d:"medium",l:"https://leetcode.com/problems/binary-tree-inorder-traversal/"},
+    {n:"Children Sum Property",d:"medium",l:""},
+    {n:"Boundary Traversal",d:"medium",l:""},
+  ]},
+  {t:"BST",c:"#88ffaa",e:"◉",p:[
+    {n:"Search in BST",d:"easy",l:"https://leetcode.com/problems/search-in-a-binary-search-tree/"},
+    {n:"Insert in BST",d:"medium",l:"https://leetcode.com/problems/insert-into-a-binary-search-tree/"},
+    {n:"Delete Node in BST",d:"medium",l:"https://leetcode.com/problems/delete-node-in-a-bst/"},
+    {n:"Kth Smallest in BST",d:"medium",l:"https://leetcode.com/problems/kth-smallest-element-in-a-bst/"},
+    {n:"Validate BST",d:"medium",l:"https://leetcode.com/problems/validate-binary-search-tree/"},
+    {n:"LCA in BST",d:"medium",l:"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"},
+    {n:"Construct BST from Preorder",d:"medium",l:"https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/"},
+    {n:"Inorder Successor in BST",d:"medium",l:"https://leetcode.com/problems/inorder-successor-in-bst/"},
+    {n:"BST Iterator",d:"medium",l:"https://leetcode.com/problems/binary-search-tree-iterator/"},
+    {n:"Two Sum in BST",d:"easy",l:"https://leetcode.com/problems/two-sum-iv-input-is-a-bst/"},
+    {n:"Recover BST",d:"hard",l:"https://leetcode.com/problems/recover-binary-search-tree/"},
+    {n:"Largest BST in Binary Tree",d:"hard",l:""},
+  ]},
+  {t:"Graphs",c:"#ff8844",e:"◎",p:[
+    {n:"BFS of Graph",d:"easy",l:""},
+    {n:"DFS of Graph",d:"easy",l:""},
+    {n:"Detect Cycle — Undirected",d:"medium",l:""},
+    {n:"Detect Cycle — Directed",d:"medium",l:""},
+    {n:"Topological Sort (DFS)",d:"medium",l:""},
+    {n:"Topological Sort (Kahn's)",d:"medium",l:""},
+    {n:"Number of Islands",d:"medium",l:"https://leetcode.com/problems/number-of-islands/"},
+    {n:"Bipartite Graph Check",d:"medium",l:"https://leetcode.com/problems/is-graph-bipartite/"},
+    {n:"Course Schedule I & II",d:"medium",l:"https://leetcode.com/problems/course-schedule/"},
+    {n:"Alien Dictionary",d:"hard",l:"https://leetcode.com/problems/alien-dictionary/"},
+    {n:"Dijkstra's Algorithm",d:"medium",l:"https://leetcode.com/problems/network-delay-time/"},
+    {n:"Bellman Ford",d:"medium",l:"https://leetcode.com/problems/cheapest-flights-within-k-stops/"},
+    {n:"Floyd Warshall",d:"hard",l:""},
+    {n:"Prim's MST",d:"medium",l:""},
+    {n:"DSU (Disjoint Set Union)",d:"medium",l:""},
+    {n:"Kruskal's MST",d:"medium",l:""},
+    {n:"Number of Provinces",d:"medium",l:"https://leetcode.com/problems/number-of-provinces/"},
+    {n:"Accounts Merge",d:"medium",l:"https://leetcode.com/problems/accounts-merge/"},
+    {n:"Word Ladder",d:"hard",l:"https://leetcode.com/problems/word-ladder/"},
+  ]},
+  {t:"Dynamic Programming",c:"#dd44ff",e:"◈",p:[
+    {n:"Climbing Stairs",d:"easy",l:"https://leetcode.com/problems/climbing-stairs/"},
+    {n:"House Robber I & II",d:"medium",l:"https://leetcode.com/problems/house-robber/"},
+    {n:"Longest Increasing Subsequence",d:"medium",l:"https://leetcode.com/problems/longest-increasing-subsequence/"},
+    {n:"Longest Common Subsequence",d:"medium",l:"https://leetcode.com/problems/longest-common-subsequence/"},
+    {n:"Edit Distance",d:"hard",l:"https://leetcode.com/problems/edit-distance/"},
+    {n:"0/1 Knapsack",d:"medium",l:""},
+    {n:"Partition Equal Subset Sum",d:"medium",l:"https://leetcode.com/problems/partition-equal-subset-sum/"},
+    {n:"Coin Change",d:"medium",l:"https://leetcode.com/problems/coin-change/"},
+    {n:"Target Sum",d:"medium",l:"https://leetcode.com/problems/target-sum/"},
+    {n:"Matrix Chain Multiplication",d:"hard",l:""},
+    {n:"Palindrome Partitioning (min cuts)",d:"hard",l:"https://leetcode.com/problems/palindrome-partitioning-ii/"},
+    {n:"Distinct Subsequences",d:"hard",l:"https://leetcode.com/problems/distinct-subsequences/"},
+    {n:"Wildcard Matching",d:"hard",l:"https://leetcode.com/problems/wildcard-matching/"},
+    {n:"Regular Expression Matching",d:"hard",l:"https://leetcode.com/problems/regular-expression-matching/"},
+    {n:"Buy Sell Stock III",d:"hard",l:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"},
+    {n:"Longest String Chain",d:"medium",l:"https://leetcode.com/problems/longest-string-chain/"},
+    {n:"Maximum Rectangle in Matrix",d:"hard",l:"https://leetcode.com/problems/maximal-rectangle/"},
+    {n:"Rod Cutting",d:"medium",l:""},
+    {n:"Subset Sum",d:"medium",l:""},
+    {n:"Frog Jump (1D DP)",d:"easy",l:""},
+  ]},
+  {t:"Tries",c:"#ffdd44",e:"⬡",p:[
+    {n:"Implement Trie",d:"medium",l:"https://leetcode.com/problems/implement-trie-prefix-tree/"},
+    {n:"Longest Word in Dictionary",d:"medium",l:"https://leetcode.com/problems/longest-word-in-dictionary/"},
+    {n:"Number of Distinct Substrings",d:"hard",l:""},
+    {n:"Maximum XOR of Two Numbers",d:"medium",l:"https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/"},
+    {n:"Maximum XOR with Array Element",d:"hard",l:"https://leetcode.com/problems/maximum-xor-with-an-element-from-array/"},
+  ]},
+  {t:"Strings",c:"#44ddff",e:"≡",p:[
+    {n:"Reverse Words in String",d:"medium",l:"https://leetcode.com/problems/reverse-words-in-a-string/"},
+    {n:"Longest Palindromic Substring",d:"medium",l:"https://leetcode.com/problems/longest-palindromic-substring/"},
+    {n:"Roman to Integer",d:"easy",l:"https://leetcode.com/problems/roman-to-integer/"},
+    {n:"String to Integer (atoi)",d:"medium",l:"https://leetcode.com/problems/string-to-integer-atoi/"},
+    {n:"Longest Common Prefix",d:"easy",l:"https://leetcode.com/problems/longest-common-prefix/"},
+    {n:"KMP Algorithm",d:"hard",l:"https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"},
+    {n:"Z-Algorithm",d:"medium",l:""},
+    {n:"Rabin-Karp",d:"medium",l:"https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"},
+    {n:"Count and Say",d:"medium",l:"https://leetcode.com/problems/count-and-say/"},
+    {n:"Min Chars for Palindrome",d:"hard",l:""},
+  ]},
+];
+ 
+// STATE
+let done={},nts={},act={};
+try{done=JSON.parse(localStorage.getItem('sv2_done')||'{}');}catch(e){}
+try{nts=JSON.parse(localStorage.getItem('sv2_notes')||'{}');}catch(e){}
+try{act=JSON.parse(localStorage.getItem('sv2_act')||'{}');}catch(e){}
+let filter='all',srch='',open={};
+ 
+function save(){
+  try{
+    localStorage.setItem('sv2_done',JSON.stringify(done));
+    localStorage.setItem('sv2_notes',JSON.stringify(nts));
+    localStorage.setItem('sv2_act',JSON.stringify(act));
+  }catch(e){}
+}
+ 
+function getTotalXP(){
+  let x=0;
+  DATA.forEach(t=>t.p.forEach((p,i)=>{if(done[t.t+i])x+=XP[p.d];}));
+  return x;
+}
+ 
+function getRank(xp){
+  for(let i=RANKS.length-1;i>=0;i--)if(xp>=RANKS[i].min)return RANKS[i];
+  return RANKS[0];
+}
+ 
+function todayKey(){return new Date().toISOString().slice(0,10);}
+ 
+function renderXP(){
+  const xp=getTotalXP(),rank=getRank(xp);
+  const nxt=RANKS.find(r=>r.min>xp)||rank;
+  const pct=rank===nxt?100:Math.round((xp-rank.min)/(nxt.min-rank.min)*100);
+  document.getElementById('rIcon').textContent=rank.i;
+  document.getElementById('rIcon').style.background=rank.c;
+  document.getElementById('rName').textContent=rank.n;
+  document.getElementById('rName').style.color=rank.c;
+  document.getElementById('rSub').textContent=rank.s;
+  document.getElementById('xpVal').textContent=xp+' XP';
+  document.getElementById('xpNext').textContent=rank===nxt?'★ MAX RANK ACHIEVED':'Next: '+nxt.n+' @ '+nxt.min+' XP';
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('xpFill').style.background='linear-gradient(90deg,'+rank.c+',#00ddff)';
+}
+ 
+function renderStats(){
+  const all=DATA.flatMap((t,ti)=>t.p.map((p,i)=>({p,k:t.t+i})));
+  const total=all.length;
+  const solvedAll=all.filter(x=>done[x.k]).length;
+  const dE=all.filter(x=>x.p.d==='easy'&&done[x.k]).length;
+  const dM=all.filter(x=>x.p.d==='medium'&&done[x.k]).length;
+  const dH=all.filter(x=>x.p.d==='hard'&&done[x.k]).length;
+  document.getElementById('statsGrid').innerHTML=
+    `<div class="stat-card"><div class="stat-num">${solvedAll}/${total}</div><div class="stat-lbl">SOLVED</div></div>`+
+    `<div class="stat-card"><div class="stat-num s-green">${dE}</div><div class="stat-lbl">EASY ✓</div></div>`+
+    `<div class="stat-card"><div class="stat-num s-amber">${dM}</div><div class="stat-lbl">MEDIUM ✓</div></div>`+
+    `<div class="stat-card"><div class="stat-num s-red">${dH}</div><div class="stat-lbl">HARD ✓</div></div>`+
+    `<div class="stat-card"><div class="stat-num s-purple">${getTotalXP()}</div><div class="stat-lbl">TOTAL XP</div></div>`;
+}
+ 
+function renderHeatmap(){
+  const td=todayKey();
+  document.getElementById('todayNum').textContent=act[td]||0;
+  let h='';
+  for(let i=29;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const k=d.toISOString().slice(0,10);
+    const c=act[k]||0;
+    const lv=c===0?0:c<=2?1:c<=4?2:c<=6?3:4;
+    h+=`<div class="hm-cell hm${lv}" title="${k}: ${c} solved"></div>`;
+  }
+  document.getElementById('heatmap').innerHTML=h;
+}
+ 
+function renderStreak(){
+  let s=0;const d=new Date();
+  for(let i=0;i<365;i++){
+    const k=new Date(d);k.setDate(d.getDate()-i);
+    const key=k.toISOString().slice(0,10);
+    if((act[key]||0)>0)s++;else break;
+  }
+  document.getElementById('streakNum').textContent=s;
+}
+ 
+function topicDone(t){return t.p.filter((_,i)=>done[t.t+i]).length;}
+ 
+function renderSheet(){
+  let h='';
+  DATA.forEach(topic=>{
+    const filtered=topic.p.map((p,i)=>({...p,i})).filter(p=>{
+      if(filter==='easy'&&p.d!=='easy')return false;
+      if(filter==='medium'&&p.d!=='medium')return false;
+      if(filter==='hard'&&p.d!=='hard')return false;
+      if(filter==='done'&&!done[topic.t+p.i])return false;
+      if(filter==='todo'&&done[topic.t+p.i])return false;
+      if(srch&&!p.n.toLowerCase().includes(srch.toLowerCase()))return false;
+      return true;
+    });
+    if(!filtered.length)return;
+    const td=topicDone(topic),tot=topic.p.length;
+    const pct=Math.round(td/tot*100);
+    const isOpen=!!open[topic.t];
+    const circ=2*Math.PI*10,dash=circ*(1-pct/100);
+    h+=`<div class="topic-wrap${isOpen?' t-open':''}">
+      <div class="topic-head" onclick="toggleT('${topic.t.replace(/'/g,"\\'")}')">
+        <span class="t-arrow">▶</span>
+        <div class="t-icon" style="background:${topic.c}22;color:${topic.c}">${topic.e}</div>
+        <span class="t-name" style="color:${isOpen?topic.c:'inherit'}">${topic.t}</span>
+        <div class="t-meta">
+          <div>
+            <div class="t-done">${td}/${tot} done</div>
+            <div class="prog-mini"><div class="prog-fill" style="width:${pct}%;background:${topic.c}"></div></div>
+          </div>
+          <div class="t-ring">
+            <svg width="30" height="30" viewBox="0 0 30 30">
+              <circle fill="none" stroke="#1a1a2e" stroke-width="3" cx="15" cy="15" r="10"/>
+              <circle fill="none" stroke="${topic.c}" stroke-width="3" stroke-linecap="round"
+                cx="15" cy="15" r="10"
+                stroke-dasharray="${circ.toFixed(2)}"
+                stroke-dashoffset="${dash.toFixed(2)}"
+                style="transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 0.6s"/>
+            </svg>
+          </div>
+          <span class="t-pct" style="color:${topic.c}">${pct}%</span>
+        </div>
+      </div>`;
+    if(isOpen){
+      h+=`<table class="prob-table">
+        <thead><tr>
+          <th style="width:28px"></th><th style="width:30px">#</th>
+          <th>PROBLEM</th><th style="width:80px">DIFF</th>
+          <th style="width:60px">XP</th>
+          <th class="note-th" style="width:150px">NOTES</th>
+          <th style="width:70px">LINK</th>
+        </tr></thead><tbody>`;
+      filtered.forEach(p=>{
+        const key=topic.t+p.i;
+        const isDone=!!done[key];
+        const note=(nts[key]||'').replace(/"/g,'&quot;');
+        h+=`<tr class="${isDone?'solved':''}">
+          <td><button class="chk${isDone?' done':''}" onclick="toggle('${key}','${p.d}')">${isDone?'✓':''}</button></td>
+          <td style="color:#444466;font-size:11px">${p.i+1}</td>
+          <td><span class="prob-name">${p.n}</span></td>
+          <td><span class="diff-pill d-${p.d}">${p.d}</span></td>
+          <td><span class="xp-chip">+${XP[p.d]}</span></td>
+          <td class="note-col"><input class="note-inp" placeholder="add note…" value="${note}" oninput="saveNote('${key}',this.value)"/></td>
+          <td>${p.l?`<a class="lc-link" href="${p.l}" target="_blank">LC ↗</a>`:'<span class="no-lc">—</span>'}</td>
+        </tr>`;
+      });
+      h+=`</tbody></table>`;
+    }
+    h+=`</div>`;
+  });
+  document.getElementById('sheet').innerHTML=h;
+}
+ 
+function toggle(key,diff){
+  const wasNot=!done[key];
+  done[key]=!done[key];
+  if(wasNot){
+    const tk=todayKey();
+    act[tk]=(act[tk]||0)+1;
+    showToast(`⚡ +${XP[diff]} XP  —  ${diff.toUpperCase()} conquered!`);
+  }
+  save();renderAll();
+}
+ 
+function saveNote(key,val){nts[key]=val;save();}
+ 
+function toggleT(t){open[t]=!open[t];renderSheet();}
+ 
+function setF(f,btn,cls){
+  filter=f;
+  document.querySelectorAll('.pill').forEach(b=>b.className='pill');
+  btn.classList.add('pill',cls||'a-all');
+  renderSheet();
+}
+ 
+function setSearch(v){srch=v;renderSheet();}
+ 
+let toastTimer;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.add('hide'),2800);
+}
+ 
+function renderAll(){renderXP();renderStats();renderHeatmap();renderStreak();renderSheet();}
+renderAll();
+</script>
+</body>
+</html>
